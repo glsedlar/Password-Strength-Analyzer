@@ -4,7 +4,7 @@
 #include <string.h>
 #include <ctype.h>
 
-#define NUMBER_PASSWORDS 1000
+#define NUMBER_PASSWORDS 10000
 #define MAX_LENGTH 30
 
 int weak = 0;

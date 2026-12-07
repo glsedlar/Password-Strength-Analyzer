@@ -4,7 +4,7 @@
 #include <string.h>
 #include <ctype.h>
 
-#define NUMBER_PASSWORDS 100000000
+#define NUMBER_PASSWORDS 10000000
 #define MAX_LENGTH 30
 
 int weak = 0;
@@ -37,7 +37,7 @@ void generatePasswords() {
 }
 
 
-int passwordStrength(const char password[]) {
+int passwordStrength(const char password[]) { //optimized passwordStrength detector
     int score = 0;
     int uppercase = 0;
     int lowercase = 0;
@@ -47,17 +47,20 @@ int passwordStrength(const char password[]) {
     if (length>=12) {
         score++;
     }
-    for (int i = 0; i < length; i++) {
+    for (int i = 0; i < length; i++) { //three loops in baseline combined into one
         char c = password[i];
 
         if(isupper(c)) {
             uppercase = 1;
         }
-        if(islower(c)) {
+        else if(islower(c)) {
             lowercase = 1;
         }
-        if(isdigit(c)) {
+        else if(isdigit(c)) {
             number = 1;
+        }
+        if (uppercase && lowercase && number) { //early loop termination - if all three types are found, no need to continue searching
+        break;
         }
     }
 
@@ -92,7 +95,7 @@ double measure_time() {
 }
 
 int main() {
-    srand(40);
+    srand(40); //ensure random passwords are consistent across multiple runs (to compare base and optimized versions)
 
     passwords = malloc(NUMBER_PASSWORDS * sizeof(*passwords));
 
@@ -115,7 +118,7 @@ int main() {
 
     printf("Execution Time: %.6f milliseconds\n", execution_time);
 
-    free(passwords);
+    free(passwords); //free all allocated memory before finishing
     passwords = NULL;
 
     return 0;

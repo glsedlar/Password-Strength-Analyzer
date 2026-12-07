@@ -26,3 +26,11 @@ Strong: 2187
 Very Strong: 7009
 
 Execution Time: 11.000000 milliseconds
+
+
+Performance Results:
+Input Size:                         Speedup Ratio:
+100000                              3.94x
+1000000                             3.15x
+10000000                            3.11x  
+100000000                           4.97x
